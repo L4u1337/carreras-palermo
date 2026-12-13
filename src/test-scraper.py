@@ -1,7 +1,6 @@
 import requests
 from bs4 import BeautifulSoup
 
-
 #Dado un dia de carrera 
 
 dia_test = requests.get("https://old.palermo.com.ar/es/turf/ver-dia/24947")  #Hacer la request con el link
@@ -31,7 +30,6 @@ for elem in links:
 #Ahora con los IDs de un dia, podemos mirar la data de cada carrera en ese dia
 
 carrera_test = requests.get(f"https://old.palermo.com.ar/es/turf/ver-carrera/{ids[0]}")
-
 carrera_test.encoding = "utf-8"
 
 carrera_texto = BeautifulSoup(carrera_test.text, "html.parser")
@@ -39,10 +37,19 @@ carrera_texto = BeautifulSoup(carrera_test.text, "html.parser")
 tablas = carrera_texto.find_all("table") 
 
 for elem in tablas:
-    if "PAGARIA" in elem.text:      #Me quedo con la unica tabla que tiene PAGARIA, es la que me sirve
-        tabla = elem
-        
+    if "FECHA" in elem.text:
+        tabla_info = elem
+    if "PAGARIA" in elem.text:      #Nos quedamos con las dos primeras tablas
+        tabla_resultados = elem
 
+info_carrera = []
+
+
+for fila in tabla_info.find_all("tr"):
+    if fila.get("class") is None:
+        for celda in fila.find_all("td"):
+            info_carrera.append(celda.get_text(strip=True))
+            
 #Queremos una lista con los resultados
 
 resultados = []
@@ -51,7 +58,7 @@ resultados = []
    # print(str(fila.get("class")))
 
 #Ahora ademas de cada resultado de la tabla podemos agregar la ID del caballo, la da la pagina
-for fila in tabla.find_all("tr"):
+for fila in tabla_resultados.find_all("tr"):
     if fila.get("class") is None:   
         caballo = []
         
@@ -68,7 +75,7 @@ for fila in tabla.find_all("tr"):
         resultados.append(caballo)
     
 print(resultados)
-
+print(info_carrera)
 
 
 
