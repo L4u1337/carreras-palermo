@@ -75,6 +75,7 @@ for fila in tabla_resultados.find_all("tr"):
         resultados.append(caballo)
     
 print(resultados)
+info_carrera = info_carrera[1:7]
 print(info_carrera)
 
 
