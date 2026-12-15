@@ -2,8 +2,7 @@
 import requests
 from bs4 import BeautifulSoup
 
-#Dado un dia con reunion, devuelve los IDs de las carreras corridas ese dia
-def obtener_ids(id_dia):   
+def obtener_ids(id_dia):    #Dado un dia con reunion, devuelve los IDs de las carreras corridas ese dia
     dia_test = requests.get(f"https://old.palermo.com.ar/es/turf/ver-dia/{id_dia}")
     dia_test.encoding = "utf-8"
     
@@ -41,6 +40,8 @@ def obtener_carrera(id_carrera):    #Con su ID, devuelve la info de la carrera y
             for celda in fila.find_all("td"):
                 info_carrera.append(celda.get_text(strip=True))
 
+    info_carrera = info_carrera[1:7]
+    
     for fila in tabla_resultados.find_all("tr"):
         if fila.get("class") is None:   
             caballo = []
@@ -57,6 +58,32 @@ def obtener_carrera(id_carrera):    #Con su ID, devuelve la info de la carrera y
             
             resultados.append(caballo)
             
-    info_carrera = info_carrera[1:7]
-    
     return info_carrera, resultados
+
+def reuniones(anio):    #Dado un anio devuelve el ID de todas las reuniones de ese anio
+    
+    reuniones_request = requests.get(f"https://old.palermo.com.ar/es/turf/calendario-de-carreras/{anio}")
+    reuniones_request.encoding = "utf-8"
+    reuniones_texto = BeautifulSoup(reuniones_request.text, "html.parser")
+    
+    links = reuniones_texto.find_all("a")
+    
+    ids_reuniones = []
+    
+    for elem in links:
+        direccion = elem.get("href")
+        if direccion is not None:
+            if "ver-dia" in direccion:
+                ids_reuniones.append(int(direccion.split("/")[-1]))
+                
+    return ids_reuniones
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
