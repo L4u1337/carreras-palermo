@@ -44,7 +44,7 @@ def obtener_carrera(id_carrera):    #Dada una carrera con su ID, devuelve la inf
     
     for fila in tabla_resultados.find_all("tr"):
         if fila.get("class") is None:   
-            caballo = []
+            caballo = [id_carrera]
             
             for celda in fila.find_all("td"):
                 corredor = celda.find("a")
@@ -58,6 +58,8 @@ def obtener_carrera(id_carrera):    #Dada una carrera con su ID, devuelve la inf
             
             resultados.append(caballo)
             
+    info_carrera = [id_carrera] + info_carrera
+    
     return info_carrera, resultados
 
 def reuniones(anio):    #Dado un anio devuelve el ID de todas las reuniones de ese anio
@@ -78,12 +80,7 @@ def reuniones(anio):    #Dado un anio devuelve el ID de todas las reuniones de e
                 
     return ids_reuniones
 
-    
-    
-    
-    
-    
-    
+
     
     
     
