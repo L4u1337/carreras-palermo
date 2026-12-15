@@ -18,7 +18,7 @@ def obtener_ids(id_dia):    #Dado un dia con reunion, devuelve los IDs de las ca
     
     return ids
 
-def obtener_carrera(id_carrera):    #Con su ID, devuelve la info de la carrera y sus resultados
+def obtener_carrera(id_carrera):    #Dada una carrera con su ID, devuelve la info de la carrera y sus resultados
     
     carrera_test = requests.get(f"https://old.palermo.com.ar/es/turf/ver-carrera/{id_carrera}")
     carrera_test.encoding = "utf-8"
@@ -39,7 +39,7 @@ def obtener_carrera(id_carrera):    #Con su ID, devuelve la info de la carrera y
         if fila.get("class") is None:
             for celda in fila.find_all("td"):
                 info_carrera.append(celda.get_text(strip=True))
-
+                
     info_carrera = info_carrera[1:7]
     
     for fila in tabla_resultados.find_all("tr"):
